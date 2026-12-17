@@ -132,7 +132,6 @@ jobs:
               with urlopen(request, timeout=5) as response:
                   return response.status, json.load(response)
 
-          # Wait for the application.
           for attempt in range(30):
               try:
                   status, body = call("/health")
@@ -147,7 +146,6 @@ jobs:
 
           print("Health check passed")
 
-          # Create an application.
           status, application = call(
               "/api/v1/tour-requests",
               method="POST",
@@ -169,7 +167,6 @@ jobs:
 
           print("Application created successfully")
 
-          # Submit the application.
           status, application = call(
               f"/api/v1/tour-requests/{request_id}/actions/submitApplication",
               method="POST",
