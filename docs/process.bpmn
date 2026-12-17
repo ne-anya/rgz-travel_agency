@@ -1,0 +1,929 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_TravelAgency" targetNamespace="https://example.org/rgz/travel-agency" exporter="Draw.io BPMN conversion">
+  <bpmn:message id="Message_A68"/>
+  <bpmn:message id="Message_A86"/>
+  <bpmn:message id="Message_A116"/>
+  <bpmn:message id="Message_A134"/>
+  <bpmn:message id="Message_A136"/>
+  <bpmn:message id="Message_A144"/>
+  <bpmn:message id="Message_A135"/>
+  <bpmn:message id="Message_A44"/>
+  <bpmn:message id="Message_A87"/>
+  <bpmn:message id="Message_A43"/>
+  <bpmn:message id="Message_A45"/>
+  <bpmn:message id="Message_A55"/>
+  <bpmn:message id="Message_A56"/>
+  <bpmn:message id="Message_A84"/>
+  <bpmn:message id="Message_M_Cancel"/>
+  <bpmn:message id="Message_M_BudgetRefusal"/>
+  <bpmn:collaboration id="Collaboration_TravelAgency" name="Обработка заявки на тур">
+    <bpmn:participant id="B15" name="Клиент"/>
+    <bpmn:participant id="A21" name="Турагентство" processRef="Process_TravelAgency"/>
+    <bpmn:participant id="B23" name="Туроператор"/>
+    <bpmn:messageFlow id="A68" name="Уведомление об отказе" sourceRef="A64" targetRef="B15" messageRef="Message_A68"/>
+    <bpmn:messageFlow id="A86" name="Коммерческое предложение" sourceRef="B42" targetRef="B15" messageRef="Message_A86"/>
+    <bpmn:messageFlow id="A116" name="Уведомление об истечении срока оплаты" sourceRef="A114" targetRef="B15" messageRef="Message_A116"/>
+    <bpmn:messageFlow id="A134" name="Запрос на бронирование тура" sourceRef="A121" targetRef="B23" messageRef="Message_A134"/>
+    <bpmn:messageFlow id="A136" name="Документы по туру" sourceRef="A131" targetRef="B15" messageRef="Message_A136"/>
+    <bpmn:messageFlow id="A144" name="Счёт на оплату" sourceRef="A93" targetRef="B15" messageRef="Message_A144"/>
+    <bpmn:messageFlow id="A135" name="Подтверждение бронирования" sourceRef="B23" targetRef="A123" messageRef="Message_A135"/>
+    <bpmn:messageFlow id="A44" name="Данные клиента" sourceRef="B15" targetRef="A31" messageRef="Message_A44"/>
+    <bpmn:messageFlow id="A87" name="Ответ клиента" sourceRef="B15" targetRef="B44" messageRef="Message_A87"/>
+    <bpmn:messageFlow id="A43" name="Заявка на тур" sourceRef="B15" targetRef="A25" messageRef="Message_A43"/>
+    <bpmn:messageFlow id="A45" name="Запрос на получение данных" sourceRef="A30" targetRef="B15" messageRef="Message_A45"/>
+    <bpmn:messageFlow id="A55" name="Запрос на информацию о туре" sourceRef="A49" targetRef="B23" messageRef="Message_A55"/>
+    <bpmn:messageFlow id="A56" name="Информация о доступности тура" sourceRef="B23" targetRef="A51" messageRef="Message_A56"/>
+    <bpmn:messageFlow id="A84" name="Уведомление об отмене" sourceRef="B123" targetRef="B15" messageRef="Message_A84"/>
+    <bpmn:messageFlow id="M_Cancel" name="Запрос на отмену заявки" sourceRef="B15" targetRef="A98" messageRef="Message_M_Cancel"/>
+    <bpmn:messageFlow id="M_BudgetRefusal" name="Уведомление об отказе" sourceRef="A79" targetRef="B15" messageRef="Message_M_BudgetRefusal"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_TravelAgency" name="Обработка заявки на тур" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_TravelAgency">
+      <bpmn:lane id="A22" name="Менеджер">
+        <bpmn:flowNodeRef>A27</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A28</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A29</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A30</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A31</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A49</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A51</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A53</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="A23" name="Система">
+        <bpmn:flowNodeRef>A25</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A26</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A32</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A46</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A47</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A57</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A59</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A63</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A64</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A61</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B36</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A69</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B39</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B42</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B44</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A78</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A79</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A80</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B46</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B51</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B123</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B126</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A112</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A114</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A117</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A119</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A121</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A123</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A125</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A131</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A132</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A127</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A237</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A236</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="A24" name="Бухгалтер">
+        <bpmn:flowNodeRef>B31</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>B32</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A93</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A95</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A98</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A97</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:receiveTask id="A27" name="Принять заявку к проверке">
+      <bpmn:incoming>A35</bpmn:incoming>
+      <bpmn:incoming>A41</bpmn:incoming>
+      <bpmn:outgoing>B29</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="A28" name="Проверить данные заявки">
+      <bpmn:incoming>B29</bpmn:incoming>
+      <bpmn:outgoing>A37</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="A29" name="Данные заявки корректны?" gatewayDirection="Diverging">
+      <bpmn:incoming>A37</bpmn:incoming>
+      <bpmn:outgoing>A38</bpmn:outgoing>
+      <bpmn:outgoing>A42</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="A30" name="Запросить уточнение данных" messageRef="Message_A45">
+      <bpmn:incoming>A38</bpmn:incoming>
+      <bpmn:outgoing>A39</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="A31" name="Получить исправленную версию" messageRef="Message_A44">
+      <bpmn:incoming>A39</bpmn:incoming>
+      <bpmn:outgoing>A40</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="A49" name="Запросить доступность тура" messageRef="Message_A55">
+      <bpmn:incoming>A50</bpmn:incoming>
+      <bpmn:outgoing>A52</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="A51" name="Получить ответ туроператора" messageRef="Message_A56">
+      <bpmn:incoming>A52</bpmn:incoming>
+      <bpmn:outgoing>A54</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="A53" name="Зафиксировать результат проверки доступности">
+      <bpmn:incoming>A54</bpmn:incoming>
+      <bpmn:outgoing>A58</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="A25" name="Получена заявка на тур">
+      <bpmn:outgoing>A34</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEvent_Start" messageRef="Message_A43"/>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="A26" name="Зарегистрировать заявку">
+      <bpmn:incoming>A34</bpmn:incoming>
+      <bpmn:outgoing>A35</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="A32" name="Обновить данные">
+      <bpmn:incoming>A40</bpmn:incoming>
+      <bpmn:outgoing>A41</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="A46" name="Инициализировать проверки заявки">
+      <bpmn:incoming>A42</bpmn:incoming>
+      <bpmn:outgoing>A48</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="A47" gatewayDirection="Diverging">
+      <bpmn:incoming>A48</bpmn:incoming>
+      <bpmn:outgoing>A50</bpmn:outgoing>
+      <bpmn:outgoing>B33</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="A57" gatewayDirection="Converging">
+      <bpmn:incoming>A58</bpmn:incoming>
+      <bpmn:incoming>B35</bpmn:incoming>
+      <bpmn:outgoing>A60</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="A59" name="Обработать результаты проверок">
+      <bpmn:incoming>A60</bpmn:incoming>
+      <bpmn:outgoing>A62</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="A63" name="Отклонить заявку">
+      <bpmn:incoming>A65</bpmn:incoming>
+      <bpmn:outgoing>A66</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="A64" name="Уведомить клиента об отказе">
+      <bpmn:incoming>A66</bpmn:incoming>
+      <bpmn:outgoing>A70</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="A61" name="Тур доступен?" gatewayDirection="Diverging">
+      <bpmn:incoming>A62</bpmn:incoming>
+      <bpmn:outgoing>A65</bpmn:outgoing>
+      <bpmn:outgoing>B37</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="B36" name="Стоимость соответствует бюджету?" gatewayDirection="Diverging">
+      <bpmn:incoming>B37</bpmn:incoming>
+      <bpmn:outgoing>B40</bpmn:outgoing>
+      <bpmn:outgoing>A82</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="A69" name="В оформлении тура отказано">
+      <bpmn:incoming>A70</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_A69"/>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="B39" name="Передать заявку на согласование">
+      <bpmn:incoming>B40</bpmn:incoming>
+      <bpmn:outgoing>B43</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="B42" name="Отправить предложение клиенту" messageRef="Message_A86">
+      <bpmn:incoming>B43</bpmn:incoming>
+      <bpmn:outgoing>B45</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="B44" name="Получить решение клиента" messageRef="Message_A87">
+      <bpmn:incoming>B45</bpmn:incoming>
+      <bpmn:outgoing>B49</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:serviceTask id="A78" name="Отклонить заявку">
+      <bpmn:incoming>A82</bpmn:incoming>
+      <bpmn:outgoing>A77</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="A79" name="Уведомить клиента об отказе">
+      <bpmn:incoming>A77</bpmn:incoming>
+      <bpmn:outgoing>A81</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="A80" name="В оформлении тура отказано">
+      <bpmn:incoming>A81</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_A80"/>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="B46" name="Клиент согласен?" gatewayDirection="Diverging">
+      <bpmn:incoming>B49</bpmn:incoming>
+      <bpmn:outgoing>B124</bpmn:outgoing>
+      <bpmn:outgoing>A91</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="B51" name="Перевести заявку в ожидание оплаты">
+      <bpmn:incoming>A91</bpmn:incoming>
+      <bpmn:outgoing>A94</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="B123" name="Отменить заявку">
+      <bpmn:incoming>B124</bpmn:incoming>
+      <bpmn:outgoing>B127</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="B126" name="Заявка отменена">
+      <bpmn:incoming>B127</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_B126"/>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="A112" name="Закрыть неоплаченную заявку">
+      <bpmn:incoming>A113</bpmn:incoming>
+      <bpmn:outgoing>A115</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="A114" name="Уведомить клиента об истечении срока" messageRef="Message_A116">
+      <bpmn:incoming>A115</bpmn:incoming>
+      <bpmn:outgoing>A118</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="A117" name="Срок оплаты истёк">
+      <bpmn:incoming>A118</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_A117"/>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="A119" name="Зафиксировать оплату">
+      <bpmn:incoming>A120</bpmn:incoming>
+      <bpmn:outgoing>A122</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="A121" name="Отправить запрос на бронирование тура" messageRef="Message_A134">
+      <bpmn:incoming>A122</bpmn:incoming>
+      <bpmn:outgoing>A124</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="A123" name="Получить подтверждение бронирования" messageRef="Message_A135">
+      <bpmn:incoming>A124</bpmn:incoming>
+      <bpmn:outgoing>A126</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="A125" name="Оформить документы по туру">
+      <bpmn:incoming>A126</bpmn:incoming>
+      <bpmn:outgoing>A128</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="A131" name="Передать документы клиенту" messageRef="Message_A136">
+      <bpmn:incoming>A130</bpmn:incoming>
+      <bpmn:outgoing>A133</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="A132" name="Тур успешно оформлен">
+      <bpmn:incoming>A133</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_A132"/>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="A127" name="Завершить обработку заявки">
+      <bpmn:incoming>A128</bpmn:incoming>
+      <bpmn:outgoing>A130</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="A237" name="Заявка отменена">
+      <bpmn:incoming>A238</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="Terminate_A237"/>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="A236" name="Отменить заявку">
+      <bpmn:incoming>A239</bpmn:incoming>
+      <bpmn:outgoing>A238</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="B31" name="Рассчитать стоимость тура">
+      <bpmn:incoming>B33</bpmn:incoming>
+      <bpmn:outgoing>B34</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="B32" name="Зафиксировать стоимость тура">
+      <bpmn:incoming>B34</bpmn:incoming>
+      <bpmn:outgoing>B35</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="A93" name="Отправить счёт на оплату" messageRef="Message_A144">
+      <bpmn:incoming>A94</bpmn:incoming>
+      <bpmn:outgoing>A96</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="A95" name="Подтвердить полную оплату тура">
+      <bpmn:incoming>A96</bpmn:incoming>
+      <bpmn:outgoing>A120</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="A98" name="Получен запрос на отмену" attachedToRef="A95" cancelActivity="true">
+      <bpmn:outgoing>A239</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEvent_Cancel" messageRef="Message_M_Cancel"/>
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="A97" name="48 часов" attachedToRef="A95" cancelActivity="true">
+      <bpmn:outgoing>A113</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEvent_Payment">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT48H</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="A37" sourceRef="A28" targetRef="A29"/>
+    <bpmn:sequenceFlow id="A39" sourceRef="A30" targetRef="A31"/>
+    <bpmn:sequenceFlow id="A38" name="НЕТ" sourceRef="A29" targetRef="A30">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">not dataValid</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B29" sourceRef="A27" targetRef="A28"/>
+    <bpmn:sequenceFlow id="A52" sourceRef="A49" targetRef="A51"/>
+    <bpmn:sequenceFlow id="A54" sourceRef="A51" targetRef="A53"/>
+    <bpmn:sequenceFlow id="A34" sourceRef="A25" targetRef="A26"/>
+    <bpmn:sequenceFlow id="A48" sourceRef="A46" targetRef="A47"/>
+    <bpmn:sequenceFlow id="A60" sourceRef="A57" targetRef="A59"/>
+    <bpmn:sequenceFlow id="A62" sourceRef="A59" targetRef="A61"/>
+    <bpmn:sequenceFlow id="A66" sourceRef="A63" targetRef="A64"/>
+    <bpmn:sequenceFlow id="A65" name="НЕТ" sourceRef="A61" targetRef="A63">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">not tourAvailable</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B37" name="ДА" sourceRef="A61" targetRef="B36">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">tourAvailable</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="A70" sourceRef="A64" targetRef="A69"/>
+    <bpmn:sequenceFlow id="B40" name="ДА" sourceRef="B36" targetRef="B39">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">totalPrice &lt;= budget</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B45" sourceRef="B42" targetRef="B44"/>
+    <bpmn:sequenceFlow id="B43" sourceRef="B39" targetRef="B42"/>
+    <bpmn:sequenceFlow id="A77" sourceRef="A78" targetRef="A79"/>
+    <bpmn:sequenceFlow id="A81" sourceRef="A79" targetRef="A80"/>
+    <bpmn:sequenceFlow id="A82" name="НЕТ" sourceRef="B36" targetRef="A78">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">totalPrice &gt; budget</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B49" sourceRef="B44" targetRef="B46"/>
+    <bpmn:sequenceFlow id="B124" name="НЕТ" sourceRef="B46" targetRef="B123">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">not clientAccepted</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="A91" name="ДА" sourceRef="B46" targetRef="B51">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">clientAccepted</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="B127" sourceRef="B123" targetRef="B126"/>
+    <bpmn:sequenceFlow id="A115" sourceRef="A112" targetRef="A114"/>
+    <bpmn:sequenceFlow id="A118" sourceRef="A114" targetRef="A117"/>
+    <bpmn:sequenceFlow id="A122" sourceRef="A119" targetRef="A121"/>
+    <bpmn:sequenceFlow id="A124" sourceRef="A121" targetRef="A123"/>
+    <bpmn:sequenceFlow id="A126" sourceRef="A123" targetRef="A125"/>
+    <bpmn:sequenceFlow id="A133" sourceRef="A131" targetRef="A132"/>
+    <bpmn:sequenceFlow id="A128" sourceRef="A125" targetRef="A127"/>
+    <bpmn:sequenceFlow id="A130" sourceRef="A127" targetRef="A131"/>
+    <bpmn:sequenceFlow id="A238" sourceRef="A236" targetRef="A237"/>
+    <bpmn:sequenceFlow id="A35" sourceRef="A26" targetRef="A27"/>
+    <bpmn:sequenceFlow id="A40" sourceRef="A31" targetRef="A32"/>
+    <bpmn:sequenceFlow id="A41" sourceRef="A32" targetRef="A27"/>
+    <bpmn:sequenceFlow id="A42" name="ДА" sourceRef="A29" targetRef="A46">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">dataValid</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="A50" sourceRef="A47" targetRef="A49"/>
+    <bpmn:sequenceFlow id="B33" sourceRef="A47" targetRef="B31"/>
+    <bpmn:sequenceFlow id="A58" sourceRef="A53" targetRef="A57"/>
+    <bpmn:sequenceFlow id="B35" sourceRef="B32" targetRef="A57"/>
+    <bpmn:sequenceFlow id="A94" sourceRef="B51" targetRef="A93"/>
+    <bpmn:sequenceFlow id="A113" sourceRef="A97" targetRef="A112"/>
+    <bpmn:sequenceFlow id="A120" sourceRef="A95" targetRef="A119"/>
+    <bpmn:sequenceFlow id="B34" sourceRef="B31" targetRef="B32"/>
+    <bpmn:sequenceFlow id="A96" sourceRef="A93" targetRef="A95"/>
+    <bpmn:sequenceFlow id="A239" sourceRef="A98" targetRef="A236"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_TravelAgency" name="Обработка заявки на тур — вариант 21">
+    <bpmndi:BPMNPlane id="Plane_TravelAgency" bpmnElement="Collaboration_TravelAgency">
+      <bpmndi:BPMNShape id="B15_di" bpmnElement="B15" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="4930" height="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A21_di" bpmnElement="A21" isHorizontal="true">
+        <dc:Bounds x="30" y="300" width="4930" height="1410"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B23_di" bpmnElement="B23" isHorizontal="true">
+        <dc:Bounds x="25" y="1800" width="4930" height="100"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A22_di" bpmnElement="A22" isHorizontal="true">
+        <dc:Bounds x="50" y="300" width="4910" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A23_di" bpmnElement="A23" isHorizontal="true">
+        <dc:Bounds x="50" y="700" width="4910" height="700"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A24_di" bpmnElement="A24" isHorizontal="true">
+        <dc:Bounds x="50" y="1400" width="4910" height="310"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A27_di" bpmnElement="A27">
+        <dc:Bounds x="390" y="475" width="120" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A28_di" bpmnElement="A28">
+        <dc:Bounds x="550" y="470" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A29_di" bpmnElement="A29" isMarkerVisible="true">
+        <dc:Bounds x="700" y="480" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="760" y="497.5" width="170" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A30_di" bpmnElement="A30">
+        <dc:Bounds x="820" y="550" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A31_di" bpmnElement="A31">
+        <dc:Bounds x="980" y="550" width="130" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A49_di" bpmnElement="A49">
+        <dc:Bounds x="1640" y="401" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A51_di" bpmnElement="A51">
+        <dc:Bounds x="1820" y="401" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A53_di" bpmnElement="A53">
+        <dc:Bounds x="1990" y="401" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A25_di" bpmnElement="A25">
+        <dc:Bounds x="130" y="850" width="40" height="40"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="65" y="906" width="170" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A26_di" bpmnElement="A26">
+        <dc:Bounds x="220" y="840" width="120" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A32_di" bpmnElement="A32">
+        <dc:Bounds x="1160" y="820" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A46_di" bpmnElement="A46">
+        <dc:Bounds x="1370" y="830" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A47_di" bpmnElement="A47">
+        <dc:Bounds x="1550" y="845" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A57_di" bpmnElement="A57">
+        <dc:Bounds x="2200" y="830" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A59_di" bpmnElement="A59">
+        <dc:Bounds x="2290" y="815" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A63_di" bpmnElement="A63">
+        <dc:Bounds x="2545" y="765" width="120" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A64_di" bpmnElement="A64">
+        <dc:Bounds x="2710" y="755" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A61_di" bpmnElement="A61" isMarkerVisible="true">
+        <dc:Bounds x="2480" y="830" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2453" y="885" width="104" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B36_di" bpmnElement="B36" isMarkerVisible="true">
+        <dc:Bounds x="2600" y="990" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2420" y="1001" width="170" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A69_di" bpmnElement="A69">
+        <dc:Bounds x="2930" y="773" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2862" y="812" width="170" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B39_di" bpmnElement="B39">
+        <dc:Bounds x="2665" y="920" width="120" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B42_di" bpmnElement="B42">
+        <dc:Bounds x="2820" y="925" width="130" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B44_di" bpmnElement="B44">
+        <dc:Bounds x="2985" y="920" width="120" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A78_di" bpmnElement="A78">
+        <dc:Bounds x="2700.5" y="1070" width="120" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A79_di" bpmnElement="A79">
+        <dc:Bounds x="2865.5" y="1060" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A80_di" bpmnElement="A80">
+        <dc:Bounds x="3035.5" y="1078" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2967.5" y="1136" width="170" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B46_di" bpmnElement="B46" isMarkerVisible="true">
+        <dc:Bounds x="3140" y="925" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3101" y="980" width="128" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B51_di" bpmnElement="B51">
+        <dc:Bounds x="3220" y="1040" width="110" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B123_di" bpmnElement="B123">
+        <dc:Bounds x="3220" y="860" width="110" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B126_di" bpmnElement="B126">
+        <dc:Bounds x="3360" y="868" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3317" y="916" width="120" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A112_di" bpmnElement="A112">
+        <dc:Bounds x="3825" y="1045" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A114_di" bpmnElement="A114">
+        <dc:Bounds x="3990" y="1045" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A117_di" bpmnElement="A117">
+        <dc:Bounds x="4170" y="1060" width="40" height="40"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4122" y="1105" width="136" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A119_di" bpmnElement="A119">
+        <dc:Bounds x="3760" y="885" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A121_di" bpmnElement="A121">
+        <dc:Bounds x="3920" y="880" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A123_di" bpmnElement="A123">
+        <dc:Bounds x="4090" y="880" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A125_di" bpmnElement="A125">
+        <dc:Bounds x="4260" y="880" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A131_di" bpmnElement="A131">
+        <dc:Bounds x="4630" y="885" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A132_di" bpmnElement="A132">
+        <dc:Bounds x="4810" y="905" width="40" height="40"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4750" y="950" width="160" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A127_di" bpmnElement="A127">
+        <dc:Bounds x="4470" y="1296" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A237_di" bpmnElement="A237">
+        <dc:Bounds x="4303" y="1310" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4260" y="1349" width="120" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A236_di" bpmnElement="A236">
+        <dc:Bounds x="3980" y="1302" width="110" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B31_di" bpmnElement="B31">
+        <dc:Bounds x="1740" y="1530" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="B32_di" bpmnElement="B32">
+        <dc:Bounds x="2000" y="1530" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A93_di" bpmnElement="A93">
+        <dc:Bounds x="3430" y="1550" width="120" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A95_di" bpmnElement="A95">
+        <dc:Bounds x="3588" y="1545" width="120" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A98_di" bpmnElement="A98">
+        <dc:Bounds x="3688" y="1528" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3620" y="1508" width="170" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A97_di" bpmnElement="A97">
+        <dc:Bounds x="3688" y="1598" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3665" y="1637" width="80" height="15"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A37_di" bpmnElement="A37">
+        <di:waypoint x="670" y="505"/>
+        <di:waypoint x="700" y="505"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A39_di" bpmnElement="A39">
+        <di:waypoint x="940" y="585"/>
+        <di:waypoint x="980" y="585"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A38_di" bpmnElement="A38">
+        <di:waypoint x="725" y="530"/>
+        <di:waypoint x="725" y="585"/>
+        <di:waypoint x="820" y="585"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="732" y="552.25" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B29_di" bpmnElement="B29">
+        <di:waypoint x="510" y="505"/>
+        <di:waypoint x="550" y="505"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A52_di" bpmnElement="A52">
+        <di:waypoint x="1760" y="441"/>
+        <di:waypoint x="1820" y="441"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A54_di" bpmnElement="A54">
+        <di:waypoint x="1940" y="441"/>
+        <di:waypoint x="1990" y="441"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A34_di" bpmnElement="A34">
+        <di:waypoint x="170" y="870"/>
+        <di:waypoint x="220" y="870"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A48_di" bpmnElement="A48">
+        <di:waypoint x="1490" y="870"/>
+        <di:waypoint x="1550" y="870"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A60_di" bpmnElement="A60">
+        <di:waypoint x="2250" y="855"/>
+        <di:waypoint x="2290" y="855"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A62_di" bpmnElement="A62">
+        <di:waypoint x="2410" y="855"/>
+        <di:waypoint x="2480" y="855"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A66_di" bpmnElement="A66">
+        <di:waypoint x="2665" y="790"/>
+        <di:waypoint x="2710" y="790"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A68_di" bpmnElement="A68">
+        <di:waypoint x="2770" y="755"/>
+        <di:waypoint x="2770" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2617" y="139" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A65_di" bpmnElement="A65">
+        <di:waypoint x="2505" y="830"/>
+        <di:waypoint x="2505" y="790"/>
+        <di:waypoint x="2545" y="790"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2512" y="800" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B37_di" bpmnElement="B37">
+        <di:waypoint x="2505" y="880"/>
+        <di:waypoint x="2505" y="1015"/>
+        <di:waypoint x="2600" y="1015"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2512" y="904.4" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A70_di" bpmnElement="A70">
+        <di:waypoint x="2830" y="790"/>
+        <di:waypoint x="2930" y="790"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B40_di" bpmnElement="B40">
+        <di:waypoint x="2625" y="990"/>
+        <di:waypoint x="2625" y="950"/>
+        <di:waypoint x="2665" y="950"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2632" y="960" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B45_di" bpmnElement="B45">
+        <di:waypoint x="2950" y="950"/>
+        <di:waypoint x="2985" y="950"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A86_di" bpmnElement="A86">
+        <di:waypoint x="2885" y="925"/>
+        <di:waypoint x="2885" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2732" y="181" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B43_di" bpmnElement="B43">
+        <di:waypoint x="2785" y="950"/>
+        <di:waypoint x="2820" y="950"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A77_di" bpmnElement="A77">
+        <di:waypoint x="2820.5" y="1095"/>
+        <di:waypoint x="2865.5" y="1095"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A81_di" bpmnElement="A81">
+        <di:waypoint x="2985.5" y="1095"/>
+        <di:waypoint x="3035.5" y="1095"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A82_di" bpmnElement="A82">
+        <di:waypoint x="2625" y="1040"/>
+        <di:waypoint x="2625" y="1095"/>
+        <di:waypoint x="2700.5" y="1095"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2632" y="1062.25" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B49_di" bpmnElement="B49">
+        <di:waypoint x="3105" y="950"/>
+        <di:waypoint x="3140" y="950"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B124_di" bpmnElement="B124">
+        <di:waypoint x="3165" y="925"/>
+        <di:waypoint x="3165" y="885"/>
+        <di:waypoint x="3220" y="885"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3172" y="895" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A91_di" bpmnElement="A91">
+        <di:waypoint x="3165" y="975"/>
+        <di:waypoint x="3165" y="1075"/>
+        <di:waypoint x="3220" y="1075"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3172" y="1022" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B127_di" bpmnElement="B127">
+        <di:waypoint x="3330" y="885"/>
+        <di:waypoint x="3360" y="885"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A116_di" bpmnElement="A116">
+        <di:waypoint x="4050" y="1045"/>
+        <di:waypoint x="4050" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3897" y="139" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A134_di" bpmnElement="A134">
+        <di:waypoint x="3980" y="960"/>
+        <di:waypoint x="3980" y="995"/>
+        <di:waypoint x="3955" y="995"/>
+        <di:waypoint x="3955" y="1800"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3802" y="1718" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A136_di" bpmnElement="A136">
+        <di:waypoint x="4690" y="885"/>
+        <di:waypoint x="4690" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4563" y="143" width="119" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A115_di" bpmnElement="A115">
+        <di:waypoint x="3945" y="1080"/>
+        <di:waypoint x="3990" y="1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A118_di" bpmnElement="A118">
+        <di:waypoint x="4110" y="1080"/>
+        <di:waypoint x="4170" y="1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A122_di" bpmnElement="A122">
+        <di:waypoint x="3880" y="920"/>
+        <di:waypoint x="3920" y="920"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A124_di" bpmnElement="A124">
+        <di:waypoint x="4040" y="920"/>
+        <di:waypoint x="4090" y="920"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A126_di" bpmnElement="A126">
+        <di:waypoint x="4210" y="920"/>
+        <di:waypoint x="4260" y="920"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A133_di" bpmnElement="A133">
+        <di:waypoint x="4750" y="925"/>
+        <di:waypoint x="4810" y="925"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A128_di" bpmnElement="A128">
+        <di:waypoint x="4380" y="920"/>
+        <di:waypoint x="4425" y="920"/>
+        <di:waypoint x="4425" y="1336"/>
+        <di:waypoint x="4470" y="1336"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A130_di" bpmnElement="A130">
+        <di:waypoint x="4590" y="1336"/>
+        <di:waypoint x="4610" y="1336"/>
+        <di:waypoint x="4610" y="925"/>
+        <di:waypoint x="4630" y="925"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A238_di" bpmnElement="A238">
+        <di:waypoint x="4090" y="1327"/>
+        <di:waypoint x="4303" y="1327"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A35_di" bpmnElement="A35">
+        <di:waypoint x="340" y="870"/>
+        <di:waypoint x="365" y="870"/>
+        <di:waypoint x="365" y="505"/>
+        <di:waypoint x="390" y="505"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A40_di" bpmnElement="A40">
+        <di:waypoint x="1110" y="585"/>
+        <di:waypoint x="1135" y="585"/>
+        <di:waypoint x="1135" y="855"/>
+        <di:waypoint x="1160" y="855"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A41_di" bpmnElement="A41">
+        <di:waypoint x="1270" y="855"/>
+        <di:waypoint x="1290" y="855"/>
+        <di:waypoint x="1290" y="920"/>
+        <di:waypoint x="450" y="920"/>
+        <di:waypoint x="450" y="535"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A42_di" bpmnElement="A42">
+        <di:waypoint x="725" y="480"/>
+        <di:waypoint x="725" y="420"/>
+        <di:waypoint x="1340" y="420"/>
+        <di:waypoint x="1340" y="870"/>
+        <di:waypoint x="1370" y="870"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="732" y="439" width="34" height="16"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A50_di" bpmnElement="A50">
+        <di:waypoint x="1575" y="845"/>
+        <di:waypoint x="1575" y="441"/>
+        <di:waypoint x="1640" y="441"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B33_di" bpmnElement="B33">
+        <di:waypoint x="1575" y="895"/>
+        <di:waypoint x="1575" y="1570"/>
+        <di:waypoint x="1740" y="1570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A58_di" bpmnElement="A58">
+        <di:waypoint x="2110" y="441"/>
+        <di:waypoint x="2225" y="441"/>
+        <di:waypoint x="2225" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B35_di" bpmnElement="B35">
+        <di:waypoint x="2120" y="1570"/>
+        <di:waypoint x="2225" y="1570"/>
+        <di:waypoint x="2225" y="880"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A94_di" bpmnElement="A94">
+        <di:waypoint x="3330" y="1075"/>
+        <di:waypoint x="3380" y="1075"/>
+        <di:waypoint x="3380" y="1580"/>
+        <di:waypoint x="3430" y="1580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A113_di" bpmnElement="A113">
+        <di:waypoint x="3722" y="1615"/>
+        <di:waypoint x="3885" y="1615"/>
+        <di:waypoint x="3885" y="1115"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A120_di" bpmnElement="A120">
+        <di:waypoint x="3708" y="1580"/>
+        <di:waypoint x="3734" y="1580"/>
+        <di:waypoint x="3734" y="920"/>
+        <di:waypoint x="3760" y="920"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="B34_di" bpmnElement="B34">
+        <di:waypoint x="1860" y="1570"/>
+        <di:waypoint x="2000" y="1570"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A96_di" bpmnElement="A96">
+        <di:waypoint x="3550" y="1580"/>
+        <di:waypoint x="3588" y="1580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A144_di" bpmnElement="A144">
+        <di:waypoint x="3490" y="1550"/>
+        <di:waypoint x="3490" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3384" y="143" width="98" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A135_di" bpmnElement="A135">
+        <di:waypoint x="4150" y="1800"/>
+        <di:waypoint x="4150" y="960"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3997" y="1718" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A239_di" bpmnElement="A239">
+        <di:waypoint x="3722" y="1545"/>
+        <di:waypoint x="3851" y="1545"/>
+        <di:waypoint x="3851" y="1327"/>
+        <di:waypoint x="3980" y="1327"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A44_di" bpmnElement="A44">
+        <di:waypoint x="1045" y="130"/>
+        <di:waypoint x="1045" y="550"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="939" y="143" width="98" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A87_di" bpmnElement="A87">
+        <di:waypoint x="3045" y="130"/>
+        <di:waypoint x="3045" y="920"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2946" y="143" width="91" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A43_di" bpmnElement="A43">
+        <di:waypoint x="150" y="130"/>
+        <di:waypoint x="150" y="850"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="143" width="91" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A45_di" bpmnElement="A45">
+        <di:waypoint x="880" y="550"/>
+        <di:waypoint x="880" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="727" y="139" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A55_di" bpmnElement="A55">
+        <di:waypoint x="1700" y="481"/>
+        <di:waypoint x="1700" y="1800"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1547" y="1718" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A56_di" bpmnElement="A56">
+        <di:waypoint x="1880" y="1800"/>
+        <di:waypoint x="1880" y="481"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1727" y="1718" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A84_di" bpmnElement="A84">
+        <di:waypoint x="3275" y="860"/>
+        <di:waypoint x="3275" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3122" y="139" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_Cancel_di" bpmnElement="M_Cancel">
+        <di:waypoint x="3670" y="130"/>
+        <di:waypoint x="3670" y="1473"/>
+        <di:waypoint x="3705" y="1473"/>
+        <di:waypoint x="3705" y="1528"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3517" y="139" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_BudgetRefusal_di" bpmnElement="M_BudgetRefusal">
+        <di:waypoint x="2925.5" y="1060"/>
+        <di:waypoint x="2925.5" y="1035"/>
+        <di:waypoint x="2973" y="1035"/>
+        <di:waypoint x="2973" y="130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2820" y="223" width="145" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
