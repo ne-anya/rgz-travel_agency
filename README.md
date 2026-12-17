@@ -30,3 +30,8 @@ python -m pytest -v
 ```powershell
 python -m ruff check .
 ```
+
+## Защита основной ветки
+
+Изменения в ветку main вносятся через Pull Request
+после успешного прохождения обязательных проверок CI/CD.
